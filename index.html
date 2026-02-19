@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para mi princesa Fernanda 💗</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ff9acb, #ff4da6, #ffb6c1);
+    background-size:400% 400%;
+    animation:fondo 12s ease infinite;
+    color:white;
+    text-align:center;
+    overflow-x:hidden;
+}
+
+@keyframes fondo{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+h1{
+    margin-top:40px;
+    font-size:48px;
+    text-shadow:0 0 25px white;
+}
+
+.section{
+    margin-top:50px;
+    padding:30px;
+    background: rgba(255,255,255,0.15);
+    border-radius:25px;
+    width:85%;
+    margin-left:auto;
+    margin-right:auto;
+    box-shadow:0 0 30px white;
+}
+
+.miniBox{
+    margin:20px;
+    padding:20px;
+    background:rgba(255,255,255,0.2);
+    border-radius:20px;
+    box-shadow:0 0 15px pink;
+}
+
+img{
+    width:220px;
+    border-radius:20px;
+    margin:15px;
+    box-shadow:0 0 20px white;
+}
+
+.heart{
+    position:fixed;
+    color:white;
+    animation:caer 5s linear infinite;
+}
+
+@keyframes caer{
+    from{top:-10%;}
+    to{top:110%;}
+}
+
+.carta{
+    width:240px;
+    height:150px;
+    background:#ff1493;
+    margin:30px auto;
+    border-radius:20px;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:bold;
+    box-shadow:0 0 25px white;
+    transition:0.4s;
+}
+
+.carta:hover{
+    transform:scale(1.08);
+}
+
+.contenido{
+    display:none;
+    margin-top:20px;
+    background:rgba(255,255,255,0.25);
+    padding:25px;
+    border-radius:20px;
+    animation:aparecer 1s ease forwards;
+}
+
+@keyframes aparecer{
+    from{opacity:0; transform:scale(0.9);}
+    to{opacity:1; transform:scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<h1>Fernanda, mi todo 💗</h1>
+
+<div class="section">
+<div class="miniBox">
+Desde ese día random donde buscábamos amigos y terminamos siendo pareja…
+mi vida cambió completamente 💗
+</div>
+
+<div class="miniBox">
+Tu voz se volvió mi sonido favorito.
+Tus ojitos mi lugar seguro.
+Tu risa mi felicidad 💗
+</div>
+
+<div class="miniBox">
+No sabía que podía amar así.
+Hasta que llegaste tú 💗
+</div>
+</div>
+
+<div class="section">
+<h2>Tú 💗</h2>
+<img src="fernanda.jpeg">
+<img src="fernanda2.jpeg">
+
+<div class="miniBox">
+Eres hermosa, pero no solo por fuera.
+Eres hermosa por cómo amas.
+Por cómo cuidas.
+Por cómo te quedas 💗
+</div>
+
+<div class="miniBox">
+Me enseñaste que sí se puede amar sin miedo.
+Y quiero aprender todo contigo 💗
+</div>
+</div>
+
+<div class="section">
+<h2>💌 Primera carta 💗</h2>
+
+<div id="carta1" class="carta" onclick="abrir1()">
+💗 Ábreme 💗
+</div>
+
+<div id="contenido1" class="contenido">
+<p>
+Fernanda…
+
+Leí todo lo que me escribiste y sentí algo muy fuerte.
+Sentí que alguien realmente me ama.
+
+Tal vez tenía miedo.
+Tal vez no sabía cómo aceptar algo tan bonito.
+Pero contigo quiero intentarlo todo 💗
+
+Te amo.
+Y no es una palabra ligera.
+Es algo que siento cada día más 💗
+</p>
+</div>
+</div>
+
+<div class="section">
+<h2>💌 Segunda carta 💗</h2>
+
+<div id="carta2" class="carta" onclick="abrir2()">
+💗 Ábreme también 💗
+</div>
+
+<div id="contenido2" class="contenido">
+<p>
+Quiero crecer contigo.
+Quiero que nuestro día como novios sea eterno.
+Quiero que dentro de años miremos atrás
+y digamos que todo empezó cuando éramos jóvenes
+y aun así decidimos quedarnos 💗
+
+No prometo perfección.
+Prometo esfuerzo.
+Prometo lealtad.
+Prometo amor real 💗
+</p>
+</div>
+</div>
+
+<!-- Música -->
+<audio id="musica1">
+<source src="musica1.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="musica2">
+<source src="musica2.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+// FORZAR música al cargar
+window.addEventListener("load", function(){
+    let m1 = document.getElementById("musica1");
+    m1.play().catch(()=>{
+        document.body.addEventListener("click", function(){
+            m1.play();
+        }, { once: true });
+    });
+});
+
+// cuando termina la primera empieza la segunda
+document.getElementById("musica1").addEventListener("ended", function(){
+    document.getElementById("musica2").play();
+});
+
+// corazones cayendo
+setInterval(()=>{
+    const heart=document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerText="💗";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(Math.random()*20+15)+"px";
+    document.body.appendChild(heart);
+    setTimeout(()=>{heart.remove();},5000);
+},300);
+
+// cartas
+function abrir1(){
+    document.getElementById("carta1").style.display="none";
+    document.getElementById("contenido1").style.display="block";
+}
+
+function abrir2(){
+    document.getElementById("carta2").style.display="none";
+    document.getElementById("contenido2").style.display="block";
+}
+
+</script>
+
+</body>
+</html>
